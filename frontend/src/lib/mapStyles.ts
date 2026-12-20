@@ -24,14 +24,25 @@ export interface MapStyle {
 
 const ESRI = "Tiles © Esri";
 
-const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+// Free Esri basemaps: no key, English place names worldwide.
+const ESRI_ROOT = "https://server.arcgisonline.com/ArcGIS/rest/services";
+const ESRI_STREETS = {
+  url: `${ESRI_ROOT}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`,
+  attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+};
+/** Plain base plus a separate label layer, for the styled (non-street) looks. */
+export const CANVAS = {
+  light: { base: `${ESRI_ROOT}/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, labels: `${ESRI_ROOT}/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}` },
+  dark: { base: `${ESRI_ROOT}/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, labels: `${ESRI_ROOT}/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}` },
+  attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+};
 
 export const MAP_STYLES: MapStyle[] = [
   {
     id: "osm", label: "Street map (default)", tone: "light", palette: "graphite", accent: "#2563eb", bg: "#aad3df",
     fills: ["#f2efe9", "#f2efe9", "#f2efe9", "#f2efe9", "#f2efe9"], border: "#b9a8c9", borderWeight: 1, label_: "#6b6457", city: "#57534e",
     routes: [["#2563eb", "#7c3aed"], ["#db2777", "#f97316"], ["#0d9488", "#65a30d"]],
-    roads: { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: OSM_ATTRIBUTION },
+    roads: ESRI_STREETS,
   },
   {
     id: "night", label: "Night glow", tone: "dark", palette: "night", accent: "#c084fc", bg: "#07070b",
@@ -74,10 +85,7 @@ export const MAP_STYLES: MapStyle[] = [
     id: "roads", label: "7. Detailed roads", tone: "light", palette: "graphite", accent: "#2563eb", bg: "#f2efe9",
     fills: ["#f2efe9", "#f2efe9", "#f2efe9", "#f2efe9", "#f2efe9"], border: "#c9c3b8", borderWeight: 1, label_: "#6b6457", city: "#57534e",
     routes: [["#2563eb", "#7c3aed"], ["#db2777", "#f97316"], ["#0d9488", "#65a30d"]],
-    roads: {
-      url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    },
+    roads: ESRI_STREETS,
   },
 ];
 

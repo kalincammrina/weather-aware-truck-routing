@@ -208,7 +208,7 @@ export default function App() {
           <footer className="footer">
             {DEMO
               ? "The live version gets routes from OSRM, places from Photon and weather from Open-Meteo. State borders: US Census Bureau via us-atlas."
-              : "Routes: OSRM. Places: Photon. Weather: Open-Meteo. Map data © OpenStreetMap contributors, © CARTO."}
+              : "Routes: OSRM. Places: Photon. Weather: Open-Meteo. Map tiles © Esri, map data © OpenStreetMap contributors."}
           </footer>
         </aside>
 

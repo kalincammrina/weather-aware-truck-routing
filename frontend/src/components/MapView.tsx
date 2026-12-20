@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CircleMarker, ImageOverlay, MapContainer, Marker, Pane, Polyline, Popup, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import { cellAt, cellPositions, FrameCache } from "../lib/heatmapImage";
 import { fmtDateTime, fmtDuration, fmtTime } from "../lib/format";
-import { gradientFor, useMapStyle } from "../lib/mapStyles";
+import { CANVAS, gradientFor, useMapStyle } from "../lib/mapStyles";
 import { levelColor, mix } from "../lib/risk";
 import type { TruckState } from "../lib/truck";
 import type { Checkpoint, HeatMetric, Heatmap, Plan } from "../types";
@@ -171,18 +171,15 @@ export function MapView({ plan, selectedId, onSelect, focus, heat, hour, metric,
   return (
     <MapContainer center={WORLD_CENTER} zoom={2} minZoom={2} maxZoom={18} maxBounds={WORLD_BOUNDS} maxBoundsViscosity={1} preferCanvas className={`map ${basemap}`} zoomControl>
       {ms.roads && basemap === "tiles" ? (
-        <TileLayer key={ms.id} url={ms.roads.url} attribution={ms.roads.attribution} subdomains="abcd" maxZoom={19} noWrap />
+        <TileLayer key={ms.id} url={ms.roads.url} attribution={ms.roads.attribution} maxZoom={19} noWrap />
       ) : basemap === "outline" ? (
         <StatesLayer mode="solid" />
       ) : (
         <>
-          <TileLayer
-            key={ms.tone}
-            url={`https://{s}.basemaps.cartocdn.com/${ms.tone === "dark" ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`}
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            subdomains="abcd"
-            maxZoom={19}
-          />
+          <TileLayer key={`base-${ms.tone}`} url={CANVAS[ms.tone].base} attribution={CANVAS.attribution} maxZoom={16} noWrap />
+          <Pane name="place-labels" style={{ zIndex: 420, pointerEvents: "none" }}>
+            <TileLayer key={`labels-${ms.tone}`} url={CANVAS[ms.tone].labels} maxZoom={16} noWrap />
+          </Pane>
           <StatesLayer mode="tint" />
         </>
       )}

@@ -168,7 +168,8 @@ when even the best route has Severe or No Travel weather.
   hours while idle. Moving the slider only swaps an image source: no
   re-render of the map, no network. The heatmap request runs after the routes
   appear, so the map is usable straight away.
-- The map opens on the whole world with the OpenStreetMap street map (roads,
+- The map opens on the whole world with a street map (free Esri tiles, English
+  labels; roads,
   towns, terrain and names as you zoom in); a style menu offers other looks.
 - Layers: overall risk, wind, rain or snow. Hovering shows the cell's values.
   The 🚚 marker shows where the selected route's truck is at the slider's hour,
