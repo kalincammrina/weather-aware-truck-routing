@@ -91,15 +91,20 @@ function Landscape({ url, attribution, minZoom }: { url: string; attribution: st
   );
 }
 
-/** The hosted map's own detailed labels (towns, roads), shown once zoomed in. */
-function DetailLabels({ url, fromZoom }: { url: string; fromZoom: number }) {
+/** The hosted map's detailed base and labels (towns, roads), shown once zoomed in. */
+function DetailTiles({ base, labels, attribution, fromZoom }: { base: string; labels: string; attribution: string; fromZoom: number }) {
   const [zoom, setZoom] = useState(2);
   useMapEvents({ zoomend: (e) => setZoom(e.target.getZoom()) });
   if (zoom < fromZoom) return null;
   return (
-    <Pane name="detail-labels" style={{ zIndex: 420, pointerEvents: "none" }}>
-      <TileLayer url={url} maxZoom={16} noWrap />
-    </Pane>
+    <>
+      <Pane name="detail-base" style={{ zIndex: 210 }}>
+        <TileLayer url={base} attribution={attribution} maxZoom={16} noWrap />
+      </Pane>
+      <Pane name="detail-labels" style={{ zIndex: 420, pointerEvents: "none" }}>
+        <TileLayer url={labels} maxZoom={16} noWrap />
+      </Pane>
+    </>
   );
 }
 
@@ -185,17 +190,13 @@ export function MapView({ plan, selectedId, onSelect, focus, heat, hour, metric,
     <MapContainer center={WORLD_CENTER} zoom={2} minZoom={2} maxZoom={18} maxBounds={WORLD_BOUNDS} maxBoundsViscosity={1} preferCanvas className={`map ${basemap}`} zoomControl>
       {ms.roads && basemap === "tiles" ? (
         <TileLayer key={ms.id} url={ms.roads.url} attribution={ms.roads.attribution} maxZoom={19} noWrap />
-      ) : basemap === "outline" ? (
-        <>
-          <StatesLayer mode="solid" />
-          <PlaceLabels />
-        </>
       ) : (
         <>
-          <TileLayer key={`base-${ms.tone}`} url={CANVAS[ms.tone].base} attribution={CANVAS.attribution} maxZoom={16} noWrap />
-          <DetailLabels url={CANVAS[ms.tone].labels} fromZoom={6} />
-          <PlaceLabels untilZoom={6} />
-          <StatesLayer mode="tint" />
+          {/* Same vector night map as the demo, so the lights and glow match;
+              the hosted map's real detail fades in once zoomed in. */}
+          <StatesLayer mode="solid" />
+          <PlaceLabels untilZoom={basemap === "tiles" ? 6 : 99} />
+          {basemap === "tiles" && <DetailTiles base={CANVAS[ms.tone].base} labels={CANVAS[ms.tone].labels} attribution={CANVAS.attribution} fromZoom={6} />}
         </>
       )}
       {ms.landscape && <Landscape {...ms.landscape} />}
