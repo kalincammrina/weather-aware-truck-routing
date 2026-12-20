@@ -7,6 +7,7 @@ import { CANVAS, gradientFor, useMapStyle } from "../lib/mapStyles";
 import { levelColor, mix } from "../lib/risk";
 import type { TruckState } from "../lib/truck";
 import type { Checkpoint, HeatMetric, Heatmap, Plan } from "../types";
+import { PlaceLabels } from "./PlaceLabels";
 import { StatesLayer } from "./StatesLayer";
 
 export interface HoverInfo {
@@ -86,6 +87,18 @@ function Landscape({ url, attribution, minZoom }: { url: string; attribution: st
   return (
     <Pane name="landscape" style={{ zIndex: 300 }}>
       <TileLayer url={url} attribution={attribution} maxZoom={18} />
+    </Pane>
+  );
+}
+
+/** The hosted map's own detailed labels (towns, roads), shown once zoomed in. */
+function DetailLabels({ url, fromZoom }: { url: string; fromZoom: number }) {
+  const [zoom, setZoom] = useState(2);
+  useMapEvents({ zoomend: (e) => setZoom(e.target.getZoom()) });
+  if (zoom < fromZoom) return null;
+  return (
+    <Pane name="detail-labels" style={{ zIndex: 420, pointerEvents: "none" }}>
+      <TileLayer url={url} maxZoom={16} noWrap />
     </Pane>
   );
 }
@@ -173,13 +186,15 @@ export function MapView({ plan, selectedId, onSelect, focus, heat, hour, metric,
       {ms.roads && basemap === "tiles" ? (
         <TileLayer key={ms.id} url={ms.roads.url} attribution={ms.roads.attribution} maxZoom={19} noWrap />
       ) : basemap === "outline" ? (
-        <StatesLayer mode="solid" />
+        <>
+          <StatesLayer mode="solid" />
+          <PlaceLabels />
+        </>
       ) : (
         <>
           <TileLayer key={`base-${ms.tone}`} url={CANVAS[ms.tone].base} attribution={CANVAS.attribution} maxZoom={16} noWrap />
-          <Pane name="place-labels" style={{ zIndex: 420, pointerEvents: "none" }}>
-            <TileLayer key={`labels-${ms.tone}`} url={CANVAS[ms.tone].labels} maxZoom={16} noWrap />
-          </Pane>
+          <DetailLabels url={CANVAS[ms.tone].labels} fromZoom={6} />
+          <PlaceLabels untilZoom={6} />
           <StatesLayer mode="tint" />
         </>
       )}

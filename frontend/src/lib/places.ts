@@ -1,0 +1,26 @@
+// Major cities for map labels: [name, lat, lon, rank]. Rank 1 shows from
+// zoom 3, rank 2 from zoom 5.
+export const WORLD_CITIES: [string, number, number, 1 | 2][] = [
+  ["New York", 40.71, -74.01, 1], ["Los Angeles", 34.05, -118.24, 1], ["Chicago", 41.88, -87.63, 1], ["Houston", 29.76, -95.37, 1],
+  ["Dallas", 32.78, -96.8, 1], ["Denver", 39.74, -104.99, 1], ["Atlanta", 33.75, -84.39, 1], ["Seattle", 47.61, -122.33, 1],
+  ["Miami", 25.76, -80.19, 1], ["Toronto", 43.65, -79.38, 1], ["Mexico City", 19.43, -99.13, 1], ["São Paulo", -23.55, -46.63, 1],
+  ["Buenos Aires", -34.6, -58.38, 1], ["Lima", -12.05, -77.04, 1], ["Bogotá", 4.71, -74.07, 1], ["London", 51.51, -0.13, 1],
+  ["Paris", 48.86, 2.35, 1], ["Berlin", 52.52, 13.4, 1], ["Madrid", 40.42, -3.7, 1], ["Rome", 41.9, 12.5, 1],
+  ["Moscow", 55.76, 37.62, 1], ["Istanbul", 41.01, 28.98, 1], ["Cairo", 30.04, 31.24, 1], ["Lagos", 6.52, 3.38, 1],
+  ["Nairobi", -1.29, 36.82, 1], ["Johannesburg", -26.2, 28.05, 1], ["Dubai", 25.2, 55.27, 1], ["Mumbai", 19.08, 72.88, 1],
+  ["Delhi", 28.61, 77.21, 1], ["Bengaluru", 12.97, 77.59, 1], ["Beijing", 39.9, 116.41, 1], ["Shanghai", 31.23, 121.47, 1],
+  ["Tokyo", 35.68, 139.69, 1], ["Seoul", 37.57, 126.98, 1], ["Singapore", 1.35, 103.82, 1], ["Jakarta", -6.21, 106.85, 1],
+  ["Sydney", -33.87, 151.21, 1], ["Melbourne", -37.81, 144.96, 1], ["Bangkok", 13.76, 100.5, 1],
+  ["Phoenix", 33.45, -112.07, 2], ["San Francisco", 37.77, -122.42, 2], ["Salt Lake City", 40.76, -111.89, 2],
+  ["Kansas City", 39.1, -94.58, 2], ["Oklahoma City", 35.47, -97.52, 2], ["Minneapolis", 44.98, -93.27, 2],
+  ["St. Louis", 38.63, -90.2, 2], ["Memphis", 35.15, -90.05, 2], ["Nashville", 36.16, -86.78, 2], ["Omaha", 41.26, -95.93, 2],
+  ["Detroit", 42.33, -83.05, 2], ["Philadelphia", 39.95, -75.17, 2], ["Washington", 38.91, -77.04, 2], ["Boston", 42.36, -71.06, 2],
+  ["San Antonio", 29.42, -98.49, 2], ["El Paso", 31.76, -106.49, 2], ["New Orleans", 29.95, -90.07, 2], ["Charlotte", 35.23, -80.84, 2],
+  ["Indianapolis", 39.77, -86.16, 2], ["Columbus", 39.96, -83.0, 2], ["Albuquerque", 35.08, -106.65, 2], ["Las Vegas", 36.17, -115.14, 2],
+  ["Portland", 45.52, -122.68, 2], ["Vancouver", 49.28, -123.12, 2], ["Montreal", 45.5, -73.57, 2], ["Chennai", 13.08, 80.27, 2],
+  ["Kolkata", 22.57, 88.36, 2], ["Hyderabad", 17.39, 78.49, 2], ["Thiruvananthapuram", 8.52, 76.94, 2], ["Karachi", 24.86, 67.0, 2],
+  ["Tehran", 35.69, 51.39, 2], ["Riyadh", 24.71, 46.68, 2], ["Kyiv", 50.45, 30.52, 2], ["Warsaw", 52.23, 21.01, 2],
+  ["Stockholm", 59.33, 18.07, 2], ["Amsterdam", 52.37, 4.9, 2], ["Lisbon", 38.72, -9.14, 2], ["Hong Kong", 22.32, 114.17, 2],
+  ["Manila", 14.6, 120.98, 2], ["Osaka", 34.69, 135.5, 2], ["Auckland", -36.85, 174.76, 2], ["Santiago", -33.45, -70.67, 2],
+  ["Rio de Janeiro", -22.91, -43.17, 2], ["Casablanca", 33.57, -7.59, 2], ["Addis Ababa", 8.98, 38.76, 2], ["Perth", -31.95, 115.86, 2],
+];

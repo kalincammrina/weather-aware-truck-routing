@@ -39,7 +39,7 @@ export const CANVAS = {
 
 export const MAP_STYLES: MapStyle[] = [
   {
-    id: "osm", label: "Street map (default)", tone: "light", palette: "graphite", accent: "#2563eb", bg: "#aad3df",
+    id: "osm", label: "Street map", tone: "light", palette: "graphite", accent: "#2563eb", bg: "#aad3df",
     fills: ["#f2efe9", "#f2efe9", "#f2efe9", "#f2efe9", "#f2efe9"], border: "#b9a8c9", borderWeight: 1, label_: "#6b6457", city: "#57534e",
     routes: [["#2563eb", "#7c3aed"], ["#db2777", "#f97316"], ["#0d9488", "#65a30d"]],
     roads: ESRI_STREETS,
@@ -60,7 +60,7 @@ export const MAP_STYLES: MapStyle[] = [
     routes: [["#65a30d", "#a3e635"], ["#7c3aed", "#a78bfa"], ["#c026d3", "#f0abfc"]],
   },
   {
-    id: "scifi", label: "3. Sci-fi lines", tone: "dark", palette: "night", accent: "#fde68a", bg: "#13121a",
+    id: "scifi", label: "3. Sci-fi lines (default)", tone: "dark", palette: "night", accent: "#fde68a", bg: "#13121a",
     fills: ["#1a1922", "#1c1b25", "#18171f", "#1e1d27", "#1b1a23"], border: "#3a3846", borderWeight: 0.6, label_: "#6d6a7c", city: "#e7e5e4",
     routes: [["#fff7ed", "#fde68a"], ["#c4b5fd", "#ede9fe"], ["#a5f3fc", "#e0f2fe"]],
   },

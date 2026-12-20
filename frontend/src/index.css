@@ -265,3 +265,11 @@ tbody tr.focused td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 .style-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
 .style-pick select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--input-line); border-radius: 8px; padding: 6px 8px; }
 .map-note { top: 16px; left: 16px; max-width: 300px; padding: 8px 12px; font-size: 0.78rem; }
+.country-label { transform: translate(-50%, -50%); width: max-content; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #8b8a99; pointer-events: none; white-space: nowrap; }
+.city-label { transform: translate(-3px, -50%); width: max-content; font-size: 11px; color: #f4f4f5; pointer-events: none; white-space: nowrap; display: flex; align-items: center; gap: 5px; text-shadow: 0 0 3px #000; }
+.city-label::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #f4f4f5; }
+.app[data-tone="light"] .country-label { color: #6b7280; }
+.app[data-tone="light"] .city-label { color: #1f2937; text-shadow: 0 0 3px #fff; }
+.app[data-tone="light"] .city-label::before { background: #1f2937; }
+.leaflet-detail-labels-pane { filter: brightness(1.8); }
+.app[data-tone="light"] .leaflet-detail-labels-pane { filter: none; }

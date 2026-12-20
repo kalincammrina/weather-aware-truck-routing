@@ -34,7 +34,7 @@ export default function App() {
   const [tab, setTab] = useState<"routes" | "checkpoints">("routes");
   // The trip form folds into a one-line summary once there is a plan.
   const [formOpen, setFormOpen] = useState(true);
-  const [styleId, setStyleId] = useState(MAP_STYLES[0].id);
+  const [styleId, setStyleId] = useState("scifi"); // kalin's pick
   const ms = MAP_STYLES.find((m) => m.id === styleId) ?? MAP_STYLES[0];
 
   const [demoTrips, setDemoTrips] = useState<DemoTrip[] | undefined>(undefined);

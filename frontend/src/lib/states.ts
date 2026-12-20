@@ -51,13 +51,13 @@ export function colourStates(input: number[][]): number[] {
   return colour;
 }
 
-function ringArea(ring: Position[]): number {
+export function ringArea(ring: Position[]): number {
   let a = 0;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) a += (ring[j][0] + ring[i][0]) * (ring[j][1] - ring[i][1]);
   return a / 2;
 }
 
-function ringCentroid(ring: Position[]): [number, number] {
+export function ringCentroid(ring: Position[]): [number, number] {
   let x = 0;
   let y = 0;
   let a = 0;
@@ -124,4 +124,26 @@ export function flatWorld(fc: FeatureCollection): FeatureCollection {
         return { ...f, geometry };
       }),
   };
+}
+
+export interface CountryLabel {
+  name: string;
+  at: [number, number];
+  area: number; // in square degrees, to decide which show first
+}
+
+// Long official names read badly on a map.
+const SHORT: Record<string, string> = {
+  "United States of America": "United States", "Dem. Rep. Congo": "DR Congo", "Central African Rep.": "C. African Rep.",
+  "Russian Federation": "Russia",
+};
+
+export function countryLabels(fc: FeatureCollection): CountryLabel[] {
+  return fc.features.map((f) => {
+    const g = f.geometry as Polygon | MultiPolygon;
+    const rings = g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map((p) => p[0]);
+    const biggest = rings.reduce((a, b) => (Math.abs(ringArea(b)) > Math.abs(ringArea(a)) ? b : a));
+    const name = (f.properties?.name as string) ?? "";
+    return { name: SHORT[name] ?? name, at: ringCentroid(biggest), area: Math.abs(ringArea(biggest)) };
+  });
 }
