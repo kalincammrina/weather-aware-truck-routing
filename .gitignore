@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/staticfiles/
+node_modules/
+frontend/dist/
+.env
+.DS_Store
+coverage/
+frontend/demo-data/
+frontend/dist-demo/
