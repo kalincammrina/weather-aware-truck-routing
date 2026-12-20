@@ -243,7 +243,8 @@ Steps:
    and click **Apply**. Render creates both services from `render.yaml`.
 3. Open the `truck-routing-web` URL. That's the hosted app.
 
-The blueprint wires the two services together, so nothing needs typing in:
+The blueprint sets these (if your Render service names differ, change the two
+public URLs in `render.yaml` to match):
 
 | Variable | Service | Value |
 | --- | --- | --- |
@@ -251,14 +252,14 @@ The blueprint wires the two services together, so nothing needs typing in:
 | `DJANGO_DEBUG` | API | `0` |
 | `PROVIDERS` | API | `live` (`mock` for offline demo data) |
 | `PYTHON_VERSION` | API | `3.13.1` |
-| `FRONTEND_HOST` | API | the static site's host, allowed for CORS |
+| `FRONTEND_HOST` | API | the static site's public URL, allowed for CORS |
 | `RENDER_EXTERNAL_HOSTNAME` | API | set by Render, added to `ALLOWED_HOSTS` |
-| `VITE_API_URL` | Static site | the API's host, baked into the build |
+| `VITE_API_URL` | Static site | the API's public URL, baked into the build |
 
 Optional API variables: `TRUCK_MAX_SPEED_MPH` (65), `ROUTE_COUNT` (3), `HEATMAP_MAX_CELLS` (260),
 `API_RATE_LIMIT` (`120/hour` per IP), `OSRM_URL`, `PHOTON_URL`,
-`OPEN_METEO_URL`, `HTTP_TIMEOUT_S` (20). If you rename a service, rebuild the
-static site afterwards so it picks up the API's new host.
+`OPEN_METEO_URL`, `HTTP_TIMEOUT_S` (20). After changing `VITE_API_URL`, rebuild the
+static site so the new URL is baked in.
 
 **Single-service alternative.** The `Dockerfile` builds the React app and serves
 it from Django (WhiteNoise) next to the API, for any Docker host, including a

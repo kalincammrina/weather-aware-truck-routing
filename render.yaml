@@ -18,11 +18,10 @@ services:
         value: "0"
       - key: PROVIDERS
         value: live
-      - key: FRONTEND_HOST # lets the static site call the API (CORS)
-        fromService:
-          type: web
-          name: truck-routing-web
-          property: host
+      # Lets the static site call the API (CORS). A blueprint link ("fromService ...
+      # property: host") gives the service's internal hostname, so the public URL is set here.
+      - key: FRONTEND_HOST
+        value: https://truck-routing-web-ox7t.onrender.com
 
   - type: web
     name: truck-routing-web
@@ -39,8 +38,5 @@ services:
         source: /*
         destination: /index.html
     envVars:
-      - key: VITE_API_URL # baked into the build; a bare host gets https:// added
-        fromService:
-          type: web
-          name: truck-routing-api
-          property: host
+      - key: VITE_API_URL # the API's public URL, baked into the build
+        value: https://truck-routing-api-ox7t.onrender.com
