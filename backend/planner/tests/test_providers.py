@@ -83,3 +83,55 @@ class OpenMeteoTest(SimpleTestCase):
 
     def test_snap_to_grid(self):
         self.assertEqual(snap((32.7767, -96.797)), (32.8, -96.8))
+
+
+from planner.providers.geocoders import FallbackGeocoder, parse_open_meteo_geocoding  # noqa: E402
+from planner.types import Place  # noqa: E402
+
+OM_GEO = {
+    "results": [
+        {"name": "Dallas", "latitude": 44.92, "longitude": -123.31, "admin1": "Oregon", "country_code": "US"},
+        {"name": "Dallas", "latitude": 32.78, "longitude": -96.81, "admin1": "Texas", "country_code": "US"},
+    ]
+}
+
+
+class OpenMeteoGeocodingTest(SimpleTestCase):
+    def test_labels(self):
+        places = parse_open_meteo_geocoding(OM_GEO)
+        self.assertEqual(places[0].label, "Dallas, Oregon, US")
+
+    def test_state_hint_picks_the_right_match(self):
+        self.assertEqual(parse_open_meteo_geocoding(OM_GEO, "TX")[0].label, "Dallas, Texas, US")
+        self.assertEqual(parse_open_meteo_geocoding(OM_GEO, "Texas")[0].label, "Dallas, Texas, US")
+
+    def test_no_match(self):
+        self.assertEqual(parse_open_meteo_geocoding({"generationtime_ms": 0.1}), [])
+
+
+class Fixed:
+    def __init__(self, result):
+        self.result = result
+
+    def search(self, query, limit=5):
+        if isinstance(self.result, Exception):
+            raise self.result
+        return self.result
+
+
+class FallbackGeocoderTest(SimpleTestCase):
+    place = Place("Dallas, Texas, US", 32.78, -96.81)
+
+    def test_first_answer_wins(self):
+        self.assertEqual(FallbackGeocoder([Fixed([self.place]), Fixed(ProviderError("x"))]).search("d"), [self.place])
+
+    def test_falls_back_when_first_fails_or_finds_nothing(self):
+        self.assertEqual(FallbackGeocoder([Fixed(ProviderError("down")), Fixed([self.place])]).search("d"), [self.place])
+        self.assertEqual(FallbackGeocoder([Fixed([]), Fixed([self.place])]).search("d"), [self.place])
+
+    def test_typo_gives_no_results_not_an_error(self):
+        self.assertEqual(FallbackGeocoder([Fixed([]), Fixed(ProviderError("down"))]).search("dallus"), [])
+
+    def test_all_down_is_an_error(self):
+        with self.assertRaises(ProviderError):
+            FallbackGeocoder([Fixed(ProviderError("a")), Fixed(ProviderError("b"))]).search("d")

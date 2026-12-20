@@ -28,6 +28,7 @@ def get_providers() -> Providers:
 
         return Providers(MockGeocoder(), MockRouter(), MockWeather())
 
+    from .geocoders import FallbackGeocoder, OpenMeteoGeocoder
     from .http import HttpClient
     from .open_meteo import OpenMeteoWeather
     from .osrm import OsrmRouter
@@ -35,7 +36,9 @@ def get_providers() -> Providers:
 
     http = HttpClient(user_agent=cfg["USER_AGENT"], timeout_s=cfg["HTTP_TIMEOUT_S"])
     return Providers(
-        geocoder=PhotonGeocoder(http, cfg["PHOTON_URL"]),
+        geocoder=FallbackGeocoder(
+            [OpenMeteoGeocoder(http, cfg["GEOCODING_URL"]), PhotonGeocoder(http, cfg["PHOTON_URL"])]
+        ),
         router=OsrmRouter(http, cfg["OSRM_URL"]),
         weather=OpenMeteoWeather(http, cfg["OPEN_METEO_URL"]),
     )

@@ -109,6 +109,7 @@ PLANNER = {
     # synthetic data so the app and tests run with no network access.
     "PROVIDERS": os.environ.get("PROVIDERS", "live"),
     "OSRM_URL": os.environ.get("OSRM_URL", "https://router.project-osrm.org"),
+    "GEOCODING_URL": os.environ.get("GEOCODING_URL", "https://geocoding-api.open-meteo.com"),
     "PHOTON_URL": os.environ.get("PHOTON_URL", "https://photon.komoot.io"),
     "OPEN_METEO_URL": os.environ.get("OPEN_METEO_URL", "https://api.open-meteo.com"),
     "HTTP_TIMEOUT_S": float(os.environ.get("HTTP_TIMEOUT_S", "20")),

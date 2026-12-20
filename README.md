@@ -33,7 +33,7 @@ No API keys are needed. Routing, geocoding and weather use free public services:
 | Need | Service | Why |
 | --- | --- | --- |
 | Routes | [OSRM](https://project-osrm.org) public server | Free, no key, per-segment durations for accurate ETAs |
-| Place search | [Photon](https://photon.komoot.io) (OpenStreetMap) | Free, no key, and its policy allows search-as-you-type |
+| Place search | [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api), falling back to [Photon](https://photon.komoot.io) | Free, no key; search-as-you-type is allowed |
 | Weather | [Open-Meteo](https://open-meteo.com) | Free, no key, hourly wind, rain and snowfall for many points in one request |
 
 `PROVIDERS=mock` swaps all three for deterministic local fakes (curved roads,
@@ -219,7 +219,7 @@ a readable `{"error": "..."}` with a 4xx/5xx status.
 - **Public service limits.** The OSRM demo and Photon are shared community
   servers, and Open-Meteo's free tier is for non-commercial use with a daily
   call budget. Results are cached, and every base URL is configurable
-  (`OSRM_URL`, `PHOTON_URL`, `OPEN_METEO_URL`).
+  (`OSRM_URL`, `GEOCODING_URL`, `PHOTON_URL`, `OPEN_METEO_URL`).
 - **Forecast range.** Departures up to 7 days out; trips must end within the
   forecast's ~15 days.
 
@@ -257,7 +257,7 @@ public URLs in `render.yaml` to match):
 | `VITE_API_URL` | Static site | the API's public URL, baked into the build |
 
 Optional API variables: `TRUCK_MAX_SPEED_MPH` (65), `ROUTE_COUNT` (3), `HEATMAP_MAX_CELLS` (260),
-`API_RATE_LIMIT` (`120/hour` per IP), `OSRM_URL`, `PHOTON_URL`,
+`API_RATE_LIMIT` (`120/hour` per IP), `OSRM_URL`, `GEOCODING_URL`, `PHOTON_URL`,
 `OPEN_METEO_URL`, `HTTP_TIMEOUT_S` (20). After changing `VITE_API_URL`, rebuild the
 static site so the new URL is baked in.
 
